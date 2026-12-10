@@ -1,0 +1,8 @@
+var COLORS = [
+  { name: "Burgundy",   value: "#4a1525" },
+  { name: "Midnight",   value: "#0b1d3a" },
+  { name: "Forest",     value: "#1c3a2a" },
+  { name: "Espresso",   value: "#2e1f17" },
+  { name: "Slate blue", value: "#2c3e5c" },
+  { name: "Cream",      value: "#f5ecd9" }
+];

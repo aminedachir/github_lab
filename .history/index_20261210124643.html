@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Git Lab</title>
+<style>
+  :root {
+    --bg: #0f2a2c;
+    --fg: #eef4ee;
+    --accent: #f2b632;
+    --muted: rgba(238, 244, 238, .68);
+    --line: rgba(238, 244, 238, .22);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-block-size: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .page {
+    max-inline-size: 62rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 3rem);
+    min-block-size: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+
+  .swatches { display: flex; align-items: center; gap: .6rem; }
+  .swatches span { font-size: .9rem; color: var(--muted); margin-inline-end: .25rem; }
+  .sw {
+    inline-size: 2rem; block-size: 2rem; border-radius: 50%;
+    border: 2px solid var(--line); cursor: pointer; padding: 0;
+  }
+  .sw[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(3rem, 12vw, 8.5rem);
+    line-height: .98;
+    font-weight: 800;
+    letter-spacing: -.03em;
+  }
+  .lead { max-inline-size: 34rem; font-size: 1.2rem; color: var(--muted); margin: 0 0 2rem; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-end: 3rem; }
+  .btn {
+    font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+    padding: .75rem 1.6rem; border-radius: 8px; border: 2px solid var(--accent);
+  }
+  .btn.solid { background: var(--accent); color: #1b1608; }
+  .btn.solid:hover { filter: brightness(1.08); }
+  .btn.line { background: transparent; color: var(--fg); }
+  .btn.line:hover { background: var(--line); }
+
+  .log {
+    font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+    font-size: .95rem;
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 1.25rem;
+    max-inline-size: 36rem;
+  }
+  .log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: .15rem; }
+  .log b { color: var(--accent); font-weight: 600; margin-inline-end: .75rem; }
+  .log i { font-style: normal; color: var(--muted); margin-inline-start: .5rem; }
+
+  footer { color: var(--muted); font-size: .9rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">GitHub Git Lab</div>
+    <div class="swatches" role="group" aria-label="Background color">
+      <span>Background</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>GitHub<br>Git Lab</h1>
+    <p class="lead">Clone, commit and push from one place. Review changes and manage branches without leaving the app.</p>
+    <div class="btns">
+      <a class="btn solid" href="#">Download</a>
+      <a class="btn line" href="#">View on GitHub</a>
+    </div>
+    <div class="log" aria-label="Sample commit history">
+      <div><b>a1f3c9e</b>Add sign-in screen<i>main</i></div>
+      <div><b>7d20b4a</b>Fix merge conflict view<i>feature/merge</i></div>
+      <div><b>3be81f5</b>Initial commit</div>
+    </div>
+  </main>
+
+  <footer>Pick a background color above to preview other looks.</footer>
+</div>
+
+<script>
+  // Edit this list to change the sample background colors.
+  var COLORS = [
+    { name: "Deep green", value: "#0f2a2c" },
+    { name: "Navy",       value: "#14213d" },
+    { name: "Plum",       value: "#3a1c4a" },
+    { name: "Charcoal",   value: "#24262b" },
+    { name: "Light",      value: "#e9eef5" }
+  ];
+
+  var root = document.documentElement.style;
+  var holder = document.querySelector(".swatches");
+  var buttons = [];
+
+  function isLight(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+  }
+
+  function apply(color, btn) {
+    var light = isLight(color.value);
+    root.setProperty("--bg", color.value);
+    root.setProperty("--fg", light ? "#14213d" : "#eef4ee");
+    root.setProperty("--muted", light ? "rgba(20,33,61,.7)" : "rgba(238,244,238,.68)");
+    root.setProperty("--line", light ? "rgba(20,33,61,.25)" : "rgba(238,244,238,.22)");
+    root.setProperty("--accent", light ? "#b8620a" : "#f2b632");
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+  }
+
+  COLORS.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sw";
+    b.style.background = c.value;
+    b.title = c.name;
+    b.setAttribute("aria-label", c.name);
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () { apply(c, b); });
+    holder.appendChild(b);
+    buttons.push(b);
+  });
+</script>
+</body>
+</html>
